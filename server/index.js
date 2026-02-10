@@ -86,7 +86,7 @@ app.get('/stats', authenticateToken, async (req, res) => {
         const tasksByUser = await prisma.task.groupBy({
             by: ['assignedToId'],
             where,
-            _count: { assignedToId: true },
+            _count: { _all: true },
         });
 
         // Get user names for the tasksByUser data
@@ -100,7 +100,7 @@ app.get('/stats', authenticateToken, async (req, res) => {
             const user = users.find(u => u.id === item.assignedToId);
             return {
                 name: user ? user.name : 'Unassigned',
-                count: item._count.assignedToId
+                count: item._count._all
             };
         });
 
