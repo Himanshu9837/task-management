@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4f46e5;
+  --color-secondary: #ec4899;
+}
+
+/* Custom base styles if needed, though v4 handles resets differently */
+/* For now, just the import is the critical part replacing @tailwind directives */
